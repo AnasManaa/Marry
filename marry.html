@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Marry Me? 💍</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Crimson Text', serif;
+      background: linear-gradient(135deg, #ffeef2 0%, #fff5f7 25%, #ffe8ec 50%, #ffd6e1 75%, #ffccd5 100%);
+      background-size: 400% 400%;
+      animation: gentleGradient 20s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Heart pumping shadow background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 64, 129, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 30%, rgba(233, 30, 99, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 40% 70%, rgba(255, 64, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(233, 30, 99, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 10% 60%, rgba(255, 64, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 70%, rgba(233, 30, 99, 0.12) 0%, transparent 50%);
+      animation: heartPulse 4s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Additional heart shadow layers */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 30% 40%, rgba(255, 64, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 60% 20%, rgba(233, 30, 99, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 60%, rgba(255, 64, 129, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(233, 30, 99, 0.08) 0%, transparent 40%);
+      animation: heartPulse 4s ease-in-out infinite reverse;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      animation: romanticEntrance 3s ease-out;
+    }
+
+    /* Romantic Header */
+    .proposal-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      background: linear-gradient(45deg, #d63384, #e91e63, #f06292, #ff4081);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: romanticGlow 4s ease-in-out infinite alternate;
+      margin-bottom: 30px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-shadow: 0 0 30px rgba(233, 30, 99, 0.3);
+    }
+
+    .subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #ad1457;
+      font-weight: 500;
+      text-shadow: 0 2px 15px rgba(173, 20, 87, 0.4);
+      animation: subtleFloat 3s ease-in-out infinite;
+      margin-bottom: 50px;
+    }
+
+    /* Button Container */
+    .button-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    /* Yes Button */
+    .btn-yes {
+      padding: 20px 45px;
+      background: linear-gradient(135deg, #d63384 0%, #e91e63 25%, #f06292 50%, #ff4081 75%, #d63384 100%);
+      background-size: 400% 400%;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 
+        0 10px 30px rgba(214, 51, 132, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      text-transform: none;
+      letter-spacing: 1px;
+      animation: buttonGlow 4s ease-in-out infinite;
+      transform: scale(1);
+    }
+
+    .btn-yes::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s;
+    }
+
+    .btn-yes:hover::before {
+      left: 100%;
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(135deg, #e91e63 0%, #f06292 25%, #ff4081 50%, #d63384 75%, #e91e63 100%);
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 
+        0 20px 40px rgba(214, 51, 132, 0.6),
+        0 0 40px rgba(233, 30, 99, 0.4);
+    }
+
+    /* No Button */
+    .btn-no {
+      padding: 20px 45px;
+      background: linear-gradient(135deg, #6c757d 0%, #495057 25%, #6c757d 50%, #495057 75%, #6c757d 100%);
+      background-size: 400% 400%;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 10px 30px rgba(108, 117, 125, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      text-transform: none;
+      letter-spacing: 1px;
+    }
+
+    .btn-no:hover {
+      background: linear-gradient(135deg, #495057 0%, #6c757d 25%, #495057 50%, #6c757d 75%, #495057 100%);
+      transform: translateY(-4px);
+      box-shadow: 
+        0 15px 35px rgba(108, 117, 125, 0.6),
+        0 0 20px rgba(73, 80, 87, 0.4);
+    }
+
+    /* Success Message */
+    .success-message {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .success-message.show {
+      display: flex;
+    }
+
+    .success-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      background: linear-gradient(45deg, #d63384, #e91e63, #f06292, #ff4081);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: romanticGlow 2s ease-in-out infinite alternate;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .success-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #ad1457;
+      font-weight: 500;
+      text-shadow: 0 2px 15px rgba(173, 20, 87, 0.4);
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    /* Floating Hearts */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0;
+      animation: floatHeartsRomantic 15s linear infinite;
+      z-index: 1;
+      filter: drop-shadow(0 0 15px rgba(255, 64, 129, 0.8));
+    }
+
+    /* Animations */
+    @keyframes gentleGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes heartPulse {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      25% {
+        opacity: 0.6;
+        transform: scale(1.1);
+      }
+      50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+      }
+      75% {
+        opacity: 0.6;
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes romanticEntrance {
+      0% { 
+        opacity: 0;
+        transform: scale(0.8) translateY(80px);
+        filter: blur(10px);
+      }
+      100% { 
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0px);
+      }
+    }
+
+    @keyframes romanticGlow {
+      0%, 100% { 
+        background-position: 0% 50%;
+        text-shadow: 0 0 30px rgba(233, 30, 99, 0.3);
+      }
+      50% { 
+        background-position: 100% 50%;
+        text-shadow: 0 0 50px rgba(233, 30, 99, 0.6);
+      }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes buttonGlow {
+      0%, 100% { 
+        background-position: 0% 50%;
+        box-shadow: 
+          0 10px 30px rgba(214, 51, 132, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+      50% { 
+        background-position: 100% 50%;
+        box-shadow: 
+          0 15px 35px rgba(214, 51, 132, 0.6),
+          inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    @keyframes floatHeartsRomantic {
+      0% { 
+        transform: translateY(0) rotate(0deg) scale(0);
+        opacity: 0;
+        color: #ff4081;
+      }
+      15% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      30% {
+        color: #e91e63;
+        transform: translateY(-25vh) rotate(90deg) scale(1);
+      }
+      60% {
+        color: #d63384;
+        transform: translateY(-60vh) rotate(180deg) scale(1.3);
+      }
+      85% {
+        opacity: 1;
+        color: #ff6b9d;
+      }
+      100% { 
+        transform: translateY(-100vh) rotate(360deg) scale(0);
+        opacity: 0;
+        color: #ff4081;
+      }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .proposal-title {
+        font-size: 3.5rem;
+      }
+      
+      .subtitle {
+        font-size: 1.5rem;
+      }
+
+      .button-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .btn-yes, .btn-no {
+        font-size: 1.5rem;
+        padding: 18px 40px;
+      }
+
+      .success-text {
+        font-size: 3.5rem;
+      }
+
+      .success-subtitle {
+        font-size: 2rem;
+      }
+
+      /* Mobile responsive heart shadows */
+      body::before {
+        background: 
+          radial-gradient(circle at 25% 25%, rgba(255, 64, 129, 0.12) 0%, transparent 40%),
+          radial-gradient(circle at 75% 35%, rgba(233, 30, 99, 0.1) 0%, transparent 40%),
+          radial-gradient(circle at 50% 70%, rgba(255, 64, 129, 0.08) 0%, transparent 40%),
+          radial-gradient(circle at 80% 80%, rgba(233, 30, 99, 0.06) 0%, transparent 40%);
+        animation: heartPulseMobile 3s ease-in-out infinite;
+      }
+
+      body::after {
+        background: 
+          radial-gradient(circle at 40% 50%, rgba(255, 64, 129, 0.06) 0%, transparent 35%),
+          radial-gradient(circle at 70% 25%, rgba(233, 30, 99, 0.08) 0%, transparent 35%),
+          radial-gradient(circle at 20% 75%, rgba(255, 64, 129, 0.05) 0%, transparent 35%);
+        animation: heartPulseMobile 3s ease-in-out infinite reverse;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .proposal-title {
+        font-size: 3rem;
+      }
+      
+      .subtitle {
+        font-size: 1.3rem;
+      }
+
+      .btn-yes, .btn-no {
+        font-size: 1.3rem;
+        padding: 15px 35px;
+      }
+
+      .success-text {
+        font-size: 2.8rem;
+      }
+
+      .success-subtitle {
+        font-size: 1.8rem;
+      }
+
+      /* Smaller mobile heart shadows */
+      body::before {
+        background: 
+          radial-gradient(circle at 30% 30%, rgba(255, 64, 129, 0.1) 0%, transparent 35%),
+          radial-gradient(circle at 70% 40%, rgba(233, 30, 99, 0.08) 0%, transparent 35%),
+          radial-gradient(circle at 50% 70%, rgba(255, 64, 129, 0.06) 0%, transparent 35%);
+        animation: heartPulseSmall 2.5s ease-in-out infinite;
+      }
+
+      body::after {
+        background: 
+          radial-gradient(circle at 60% 60%, rgba(255, 64, 129, 0.05) 0%, transparent 30%),
+          radial-gradient(circle at 40% 20%, rgba(233, 30, 99, 0.06) 0%, transparent 30%);
+        animation: heartPulseSmall 2.5s ease-in-out infinite reverse;
+      }
+    }
+
+    /* Mobile heart pulse animations */
+    @keyframes heartPulseMobile {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+      25% {
+        opacity: 0.4;
+        transform: scale(1.05);
+      }
+      50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+      }
+      75% {
+        opacity: 0.4;
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes heartPulseSmall {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+      }
+      25% {
+        opacity: 0.3;
+        transform: scale(1.03);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1.08);
+      }
+      75% {
+        opacity: 0.3;
+        transform: scale(1.03);
+      }
+    }
+
+    /* Extra small screens */
+    @media (max-width: 360px) {
+      .proposal-title {
+        font-size: 2.5rem;
+      }
+      
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .btn-yes, .btn-no {
+        font-size: 1.1rem;
+        padding: 12px 30px;
+      }
+
+      .success-text {
+        font-size: 2.2rem;
+      }
+
+      .success-subtitle {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 10px;
+      }
+    }
+
+    /* Landscape mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .proposal-title {
+        font-size: 2.8rem;
+      }
+      
+      .subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+      }
+
+      .button-container {
+        flex-direction: row;
+        gap: 15px;
+      }
+
+      .btn-yes, .btn-no {
+        font-size: 1.2rem;
+        padding: 12px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="proposal-title">Will You Marry Me? 💍</h1>
+    <p class="subtitle">My heart belongs to you forever 💕</p>
+    
+    <div class="button-container">
+      <button class="btn-yes" id="yesBtn">
+        <i class="fas fa-heart"></i> Yes! 💖
+      </button>
+      <button class="btn-no" id="noBtn">
+        <i class="fas fa-times"></i> No
+      </button>
+    </div>
+  </div>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="success-message" id="successMessage">
+    <h2 class="success-text">I Knew That You Love Me! 💕</h2>
+    <p class="success-subtitle">You're mine forever! 💍✨</p>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const successMessage = document.getElementById('successMessage');
+    const floatingHearts = document.getElementById('floatingHearts');
+
+    // Create floating hearts
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 8) + 's';
+        heart.style.animationDelay = (Math.random() * 2) + 's';
+        
+        floatingHearts.appendChild(heart);
+      }
+    }
+
+    // Handle No button click
+    noBtn.addEventListener('click', function() {
+      noClickCount++;
+      
+      // Increase Yes button size
+      const currentScale = parseFloat(yesBtn.style.transform.replace('scale(', '').replace(')', '')) || 1;
+      const newScale = currentScale + 0.3;
+      yesBtn.style.transform = `scale(${newScale})`;
+      
+      // Add some visual feedback
+      noBtn.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        noBtn.style.transform = 'scale(1)';
+      }, 150);
+      
+      // After 5 clicks, make Yes button fill the screen
+      if (noClickCount >= 5) {
+        yesBtn.style.position = 'fixed';
+        yesBtn.style.top = '50%';
+        yesBtn.style.left = '50%';
+        yesBtn.style.transform = 'translate(-50%, -50%) scale(10)';
+        yesBtn.style.zIndex = '1000';
+        yesBtn.style.fontSize = '3rem';
+        yesBtn.style.padding = '50px 100px';
+        yesBtn.style.borderRadius = '100px';
+        
+        // Hide No button
+        noBtn.style.display = 'none';
+        
+        // Create more hearts
+        createHearts();
+      }
+    });
+
+    // Handle Yes button click
+    yesBtn.addEventListener('click', function() {
+      // Show success message
+      successMessage.classList.add('show');
+      
+      // Create hearts explosion
+      createHearts();
+      
+      // Add celebration effect
+      document.body.style.animation = 'none';
+      document.body.style.background = 'linear-gradient(45deg, #ff4081, #e91e63, #d63384, #ff6b9d)';
+      document.body.style.backgroundSize = '400% 400%';
+      document.body.style.animation = 'gentleGradient 1s ease infinite';
+    });
+
+    // Initialize floating hearts
+    setInterval(createHearts, 3000);
+  </script>
+</body>
+</html>
